@@ -19,12 +19,16 @@ TEXT = (
 
 
 def main() -> None:
+    text = TEXT.strip()
+    if not 1 <= len(text) <= 1000:
+        raise SystemExit(f"thank-you text must be 1-1000 characters, got {len(text)}")
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     directory = os.path.dirname(out)
     if directory:
         os.makedirs(directory, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
-        f.write(TEXT)
+        f.write(text)
+    print(f"wrote {len(text)} characters to {out}")
 
 
 if __name__ == "__main__":
